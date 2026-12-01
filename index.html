@@ -841,5 +841,26 @@ footer{padding-block:2.5rem 5rem;color:var(--grey);font-size:.82rem;display:flex
 })();
 </script>
 
+<!-- Statistiques de visites (GoatCounter, sans cookies) -->
+<script>
+(function(){
+  function ev(name,title){
+    var gc=window.goatcounter;
+    if(gc&&gc.count)gc.count({path:name,title:title,event:true});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,#lang');
+    if(!a)return;
+    if(a.id==='lang'){ev('langue-'+(a.textContent.trim()==='FR'?'en':'fr'),'Changement de langue');return;}
+    var h=a.getAttribute('href')||'';
+    if(/Bernardo-Gomes-CV-EN\.pdf$/.test(h))ev('cv-en','Téléchargement du CV (EN)');
+    else if(/Bernardo-Gomes-CV\.pdf$/.test(h))ev('cv-fr','Téléchargement du CV (FR)');
+    else if(h.indexOf('mailto:')===0)ev('contact-email','Clic sur l\'e-mail');
+    else if(h.indexOf('linkedin.com')!==-1)ev(a.classList.contains('follow')?'linkedin-me-suivre':'contact-linkedin','Clic vers LinkedIn');
+  });
+})();
+</script>
+<script data-goatcounter="https://GOATCOUNTER_CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
